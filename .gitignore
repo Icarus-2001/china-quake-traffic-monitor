@@ -1,0 +1,27 @@
+# Secrets & local env
+.env
+.env.local
+*.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime state & collected event data
+state/
+events/
+*.log
+*.db
+*.db-shm
+*.db-wal
+
+# Local drills & previews
+drill_test_*/
+preview_*/
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>China Quake Traffic Monitor — 中国地震道路通行全天候自动追踪系统</title>
+  <meta name="description" content="单高德 Key 驱动的中国地震道路通行全天候自动追踪与韧性数据采集系统（MIT 开源）" />
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0f172a;
+      --surface2: #162238;
+      --border: #24344d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #a78bfa;
+      --warm: #f97316;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 13, 25, 0.86); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px; gap: 16px;
+    }
+    .brand { font-weight: 800; font-size: 16px; color: #f8fafc; letter-spacing: -0.2px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; font-size: 13.5px; align-items: center; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface2); color: #f8fafc;
+      cursor: pointer; transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); text-decoration: none; }
+    .btn.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: transparent; color: #fff; }
+    .btn.primary:hover { filter: brightness(1.08); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 46px;
+      background:
+        radial-gradient(620px 280px at 82% 20%, rgba(239, 68, 68, 0.14), transparent 70%),
+        radial-gradient(680px 320px at 18% 10%, rgba(56, 189, 248, 0.14), transparent 70%);
+    }
+    .pill {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc; font-size: 12px; font-weight: 600; margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.18; font-weight: 850;
+      background: linear-gradient(90deg, #f8fafc, #7dd3fc 65%, #c4b5fd);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead { margin: 0 0 24px; max-width: 760px; font-size: 16px; color: var(--muted); }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 34px; }
+
+    .metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+    }
+    .metric {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px;
+    }
+    .metric .num { font-size: 24px; font-weight: 800; color: #fff; }
+    .metric .lbl { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 48px 0; border-top: 1px solid rgba(36, 52, 77, 0.55); }
+    section h2 { margin: 0 0 8px; font-size: 24px; font-weight: 800; }
+    section p.sec-sub { margin: 0 0 24px; color: var(--muted); font-size: 14.5px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: #f8fafc; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      margin-bottom: 10px; background: rgba(56, 189, 248, 0.14); color: #7dd3fc;
+    }
+    .tag.purple { background: rgba(167, 139, 250, 0.16); color: #d8b4fe; }
+    .tag.green { background: rgba(52, 211, 153, 0.15); color: #6ee7b7; }
+    .tag.orange { background: rgba(249, 115, 22, 0.16); color: #fdba74; }
+
+    /* Showcase images */
+    .visual-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; margin-bottom: 18px;
+    }
+    .visual-box img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .visual-cap { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+    /* Strategy tabs */
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: #1d4ed8; border-color: #2563eb; color: #fff; }
+    .tab-pane { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .tab-pane.active { display: block; }
+
+    /* Code blocks */
+    .code-wrap { position: relative; margin: 12px 0; }
+    pre {
+      margin: 0; background: #030712; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; overflow-x: auto; font-size: 13px; color: #e2e8f0;
+      font-family: Consolas, "Cascadia Code", monospace;
+    }
+    .copy-btn {
+      position: absolute; top: 8px; right: 8px; padding: 4px 10px; border-radius: 6px;
+      border: 1px solid #334155; background: #1e293b; color: #cbd5e1; font-size: 11.5px; cursor: pointer;
+    }
+    .copy-btn:hover { background: #334155; color: #fff; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #1e293b; }
+    th { background: var(--surface2); color: #cbd5e1; font-weight: 600; }
+
+    footer {
+      padding: 36px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px;
+      text-align: center;
+    }
+    @media (max-width: 720px) {
+      .nav-links a.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">China Quake <span>Traffic Monitor</span></div>
+      <div class="nav-links">
+        <a class="hide-sm" href="#features">核心特性</a>
+        <a class="hide-sm" href="#showcase">实测视觉</a>
+        <a class="hide-sm" href="#quickstart">快速部署</a>
+        <a class="hide-sm" href="#schema">数据字典</a>
+        <a class="btn primary" href="https://github.com/Icarus-2001/china-quake-traffic-monitor" target="_blank">GitHub 仓库</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="pill">MIT Open-Source · 灾后路网韧性自动化采集</div>
+      <h1>中国地震道路通行全天候自动追踪系统</h1>
+      <p class="lead">
+        只需提供 <b>1 个高德 Web 服务 Key</b>，即可在云服务器或 NAS 上 7×24 无人值守运行：实时监听中国地震台网，新震触发后自动构建县域 / 乡镇 OD 网络，并持续采集 34 列高精度路况、轨迹 GeoJSON、同期小时气象与 USGS ShakeMap 烈度场。
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/Icarus-2001/china-quake-traffic-monitor" target="_blank">查看 GitHub 源码</a>
+        <a class="btn" href="#quickstart">3 步 Docker 部署</a>
+        <a class="btn" href="#cite">BibTeX 引用</a>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="num">1 Key</div><div class="lbl">仅需高德 AMAP_KEY，其余零鉴权</div></div>
+        <div class="metric"><div class="num">60 s</div><div class="lbl">CEIC 官方增量轮询，震后 ~11 分钟开采</div></div>
+        <div class="metric"><div class="num">3,058</div><div class="lbl">内置全国县级底表 + 震中乡镇自动下钻</div></div>
+        <div class="metric"><div class="num">34 + 16</div><div class="lbl">34 列高德高精度指标 + 16 列小时气象</div></div>
+        <div class="metric"><div class="num">8787</div><div class="lbl">内置实时看板：趋势图 / 烈度图 / 热调参</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <h2>为灾后路网韧性科研打造的完整闭环</h2>
+      <p class="sec-sub">从实时地震流触发、空间拓扑构网到长时间序列采集与配额护栏，解决人工建网滞后、路网重叠与天气混杂痛点。</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="tag">实时触发与防漏</div>
+          <h3>CEIC 官方 60s 监听 + 余震自动归并</h3>
+          <p>直连中国地震台网新版 JSON 目录（<code>If-Modified-Since</code> 零冗余流量），支持 Wolfx / USGS 自动降级；内置 6h 防历史回溯与 100km 余震归并顺延。</p>
+        </div>
+        <div class="card">
+          <div class="tag purple">双建网方案热切换</div>
+          <h3>星形三层 × Gabriel 蜂窝+乡镇</h3>
+          <p>在 8787 看板顶部一键切换 <code>legacy</code> 与 <code>v2_hybrid</code>：后者自动下钻震中 10 个核心乡镇并构建严格无交叉的 Gabriel 平面路网，显著提升物理公路覆盖率。</p>
+        </div>
+        <div class="card">
+          <div class="tag green">零额外配额扩展</div>
+          <h3>34 列高德 v5 指标 + 跨轮改道识别</h3>
+          <p>单次请求开启 <code>alternative_route=3</code>，自动记录备选路径冗余度、绕行时间比、高速占比、未知路况占比、主干道指纹及 <code>route_switched</code> 改道标记。</p>
+        </div>
+        <div class="card">
+          <div class="tag orange">多源科研协变量</div>
+          <h3>小时级气象 + USGS ShakeMap 同步</h3>
+          <p>整点自动拉取 Open-Meteo 气温/雨雪/风速/能见度（助力剥离降雪干扰），并在震后自动下载 USGS ShakeMap 烈度等值线（MMI/PGA）与官方烈度图。</p>
+        </div>
+        <div class="card">
+          <div class="tag">8787 实时控制中心</div>
+          <h3>SVG 趋势图 + 路网烈度图 + 热调参</h3>
+          <p>零前端构建依赖的内置 Web 面板：浏览器直接看实时耗时/时速趋势、暂停/继续/归档事件、热修改震级阈值与日/月护栏、一键打包下载 ZIP。</p>
+        </div>
+        <div class="card">
+          <div class="tag green">长期无人值守</div>
+          <h3>单通道防限流 + 配额护栏 + 微信告警</h3>
+          <p>多场并发严格串行 <code>0.4s</code> 节流（远低于个人 3 QPS 上限）、并发自动降频、日/月预算护栏、每周 Key 探活与 PushPlus/企业微信/飞书/钉钉推送。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase">
+    <div class="container">
+      <h2>实测数据视觉展示</h2>
+      <p class="sec-sub">以下高清地图均基于高德中文标准街道底图（EPSG:3857 Web 墨卡托等比投影）与 2026 年真实震例（甘肃会宁 M5.8、西藏巴青 M7.0）实测采集结果直接渲染。</p>
+
+      <div class="visual-box">
+        <img src="assets/huining_od_v1_vs_v2.png" alt="会宁 M5.8 双建网方案对比" style="background:#ffffff" />
+        <div class="visual-cap"><b>图 1｜会宁 M5.8 双方案拓扑对比（同 ≤150 对）</b>：右侧 <code>v2_hybrid</code> 自动用 10 个震中核心乡镇填满 20 km 红圆，并用无交叉 Gabriel 平面蜂窝网取代重叠星形长边。</div>
+      </div>
+
+      <div class="visual-box">
+        <img src="assets/baqing_road_intensity.png" alt="巴青 M7.0 真实路网与烈度场叠加" style="background:#ffffff" />
+        <div class="visual-cap"><b>图 2｜西藏巴青 M7.0 真实采集路网 × USGS ShakeMap 烈度场叠加</b>：150/150 对全部实测采通（含 10 个高原偏远乡镇通乡公路），纯算法 WGS-84 → GCJ-02 精准套合 <code>maxMMI=8.75</code> 烈度等值线。</div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('t-v2', this)">方案 B：v2_hybrid（蜂窝 + 乡镇）</button>
+        <button class="tab-btn" onclick="openTab('t-v1', this)">方案 A：legacy（星形三层）</button>
+      </div>
+      <div id="t-v2" class="tab-pane active">
+        <p style="margin:0;font-size:13.5px;color:#cbd5e1;">
+          <b>适用场景：</b>高精度路网韧性评估、图论网络效率（Dijkstra 全矩阵推演）、一阶/二阶莫兰 I 空间自相关、极震区乡镇孤岛监测。<br/>
+          <b>层级配额（≤150 对）：</b><code>layer0</code> 震中 10 乡镇圈（20 对）+ <code>layer1</code> 核心 5 县全连通（20 对）+ <code>layer2</code> Gabriel 无交叉平面蜂窝网（110 对）。
+        </p>
+      </div>
+      <div id="t-v1" class="tab-pane">
+        <p style="margin:0;font-size:13.5px;color:#cbd5e1;">
+          <b>适用场景：</b>宏观监测周边所有县城直达震中枢纽的绝对通行耗时，与既有会宁/那曲单事件脚本 100% 同构。<br/>
+          <b>层级配额（≤150 对）：</b><code>layer1</code> 150 km 内核心县全连通（3–6 县）+ <code>layer2</code> 最近邻/次近邻 + <code>layer3</code> 其余县进出枢纽县双向连线。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <div class="container">
+      <h2>3 步极速部署（Docker / 阿里云 / 绿联 NAS）</h2>
+      <p class="sec-sub">仅需填写 1 个高德 Web 服务 <code>AMAP_KEY</code>，国内网络自带镜像加速与清华 PyPI 源，无需配置代理。</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode('code-docker', this)">复制</button>
+        <pre id="code-docker">git clone https://github.com/Icarus-2001/china-quake-traffic-monitor.git
+cd china-quake-traffic-monitor
+cp .env.example .env
+# 编辑 .env，填入 AMAP_KEY=你的高德Web服务Key（以及可选的微信/群机器人推送）
+docker compose up -d</pre>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);">
+        启动后浏览器打开 <code>http://&lt;你的服务器或NAS IP&gt;:8787</code> 即可进入实时监控看板。本机演练验证：
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode('code-sim', this)">复制</button>
+        <pre id="code-sim">python -m app.main list-ceic --min-mag 5.5
+python -m app.main simulate --quake-id CC.20261214052716.9 --strategy v2_hybrid --collect-limit 3</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="schema">
+    <div class="container">
+      <h2>核心产出数据概览</h2>
+      <p class="sec-sub">每场地震在 <code>events/</code> 下独立建目录，所有表格均为 UTF-8-SIG（Excel 直接打开不乱码）。</p>
+      <table>
+        <thead>
+          <tr><th>产物路径</th><th>格式与规模</th><th>核心科研字段</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>data/amap/1-1*.csv</code></td><td>34 列 CSV / 每小时</td><td>距离、耗时、时速、5 级 TMC 拥堵里程、过路费、红绿灯、备选 3 路绕行比、高速占比、主干道指纹、<code>route_switched</code> 改道标记</td></tr>
+          <tr><td><code>data/amap_geojson/*.geojson.gz</code></td><td>gzip 压缩 GeoJSON（省 ~85% 空间）</td><td>每条 OD 完整路径 <code>polyline</code> 与逐路况小段 <code>tmcs</code>（GCJ-02）</td></tr>
+          <tr><td><code>data/weather.csv</code></td><td>16 列 CSV / 每小时</td><td>气温、湿度、降水、降雨、降雪、WMO 中文天气、风速、阵风、能见度（Open-Meteo）</td></tr>
+          <tr><td><code>data/shakemap/</code></td><td>USGS 烈度产品</td><td><code>cont_mmi.json</code>、<code>cont_pga.json</code>、<code>info.json</code>、<code>stationlist.json</code>、<code>intensity.jpg</code>、<code>grid.xml</code></td></tr>
+          <tr><td><code>data/od_map.html</code> + 看板 <code>/road-map/</code></td><td>交互式 Leaflet 地图</td><td>分层 OD 拓扑 + 高德真实路网 × USGS MMI 烈度叠加（含千米比例尺与底图切换）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cite">
+    <div class="container">
+      <h2>学术引用与开源协议</h2>
+      <p class="sec-sub">本项目基于 MIT License 开源，欢迎用于灾后路网韧性研究、应急交通监测与课程教学。</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode('code-bib', this)">复制 BibTeX</button>
+        <pre id="code-bib">@software{china_quake_traffic_monitor_2026,
+  author  = {lizao},
+  title   = {China Quake Traffic Monitor: Automated Post-Earthquake Road Travel-Time and Resilience Data Collection System},
+  year    = {2026},
+  url     = {https://github.com/Icarus-2001/china-quake-traffic-monitor},
+  license = {MIT}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      China Quake Traffic Monitor · MIT License © 2026 <a href="https://github.com/Icarus-2001" target="_blank">Icarus-2001</a> ·
+      <a href="https://github.com/Icarus-2001/china-quake-traffic-monitor" target="_blank">GitHub Repository</a>
+    </div>
+  </footer>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(id).classList.add('active');
+    }
+    function copyCode(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "已复制 ✓";
+        setTimeout(() => btn.textContent = old, 1500);
+      });
+    }
+  </script>
+</body>
+</html>

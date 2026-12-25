@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+drill_test_*/
+events/
+state/
+run_local_monitor.bat
+*.log

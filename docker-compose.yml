@@ -1,0 +1,24 @@
+services:
+  quake-monitor:
+    # 绿联 NAS 图形化「项目」管理器不支持 build 指令，直接用国内加速镜像 + 首次启动清华源装依赖
+    image: docker.m.daocloud.io/library/python:3.11-slim
+    container_name: china-quake-traffic-monitor
+    restart: unless-stopped
+    working_dir: /app
+    ports:
+      - "8787:8787"
+    environment:
+      - TZ=Asia/Shanghai
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./:/app
+    command:
+      - sh
+      - -c
+      - "python -c 'import pandas, requests, tzdata' 2>/dev/null || pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple -r requirements.txt && exec python -u -m app.main daemon"
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.main", "healthcheck", "--max-age-seconds", "600"]
+      interval: 2m
+      timeout: 15s
+      retries: 3
+      start_period: 2m
