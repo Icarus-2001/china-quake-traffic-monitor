@@ -37,7 +37,7 @@ With **only a single Amap (Gaode) Web Service API Key (`AMAP_KEY`)**, it continu
   - `legacy` — 3-layer hub-and-spoke county network (core mesh + nearest neighbors + hub radials).
   - `v2_hybrid` — Epicenter micro-scale township ring (`layer0`, 10 nearest townships) + 5-county core mesh (`layer1`) + strictly non-crossing **Gabriel planar honeycomb mesh** (`layer2`), maximizing independent physical road coverage and graph-theoretic fidelity.
 - **34-Column Zero-Extra-Quota Amap v5 Metrics**: Enables `alternative_route=3` on every request to extract alternative route redundancy, detour time ratios, highway ratios, unknown-TMC ratios, road-sequence fingerprints, and cross-round **route switching detection (`route_switched`)**.
-- **Built-In Real-Time Web Dashboard (`:8787`)**: Zero-dependency dashboard featuring live health heartbeat, daily/monthly API quota guardrails, pure-SVG hourly trend charts, interactive **Real Road Network × USGS ShakeMap MMI Overlay**, one-click pause/resume/archive, hot parameter tuning without restarting Docker, and one-click ZIP downloads.
+- **Built-In Real-Time Web Dashboard**: Zero-dependency dashboard featuring live health heartbeat, daily/monthly API quota guardrails, pure-SVG hourly trend charts, interactive **Real Road Network × USGS ShakeMap MMI Overlay**, one-click pause/resume/archive, hot parameter tuning without restarting Docker, and one-click ZIP downloads.
 - **Production Safety Guardrails**: Anti-backfill startup guard (6h window), 100 km aftershock deduplication & automatic deadline extension, single-channel `0.4s` pacing (strictly under Amap's 3 QPS personal cap), automatic concurrency downscaling, weekly 1-call key health probe, and optional WeChat/Webhook alerts.
 
 ---
@@ -66,7 +66,7 @@ cp .env.example .env
 docker compose up -d
 ```
 
-Open `http://<host-ip>:8787` in your browser to monitor live status, preview interactive OD & road-intensity maps, and adjust runtime parameters on the fly.
+Open `http://<host-ip>:8787` (default port `8787`, configurable via `STATUS_HTTP_PORT` or `docker-compose.yml`) in your browser to monitor live status, preview interactive OD & road-intensity maps, and adjust runtime parameters on the fly.
 
 ### Local Verification & Unit Tests
 

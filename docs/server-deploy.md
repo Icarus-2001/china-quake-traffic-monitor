@@ -26,7 +26,7 @@ WEBHOOK_URL=
 PUSHPLUS_TOKEN=
 DAILY_REPORT_HOUR=8
 
-# 公网开放 8787 看板时强烈建议设置管理口令（外人只能只读看图，无法暂停或改参数）
+# 公网开放 Web 监控看板时强烈建议设置管理口令（外人只能只读看图，无法暂停或改参数）
 DASHBOARD_ADMIN_PIN=设置你的管理口令
 ```
 
@@ -67,4 +67,4 @@ docker run -d --name china-quake-traffic-monitor --restart unless-stopped \
   docker exec china-quake-traffic-monitor python -m app.main import-event <目录名> --days 30 --interval-hours 1
   ```
 - **导出数据回本地分析**：
-  直接通过 8787 看板点击 **「下载轻量包（CSV+气象+烈度）」**，或使用 `rsync` / `scp` 拉取 `./events/` 目录。
+  直接通过 Web 监控看板点击 **「下载轻量包（CSV+气象+烈度）」**，或使用 `rsync` / `scp` 拉取 `./events/` 目录。

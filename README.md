@@ -35,10 +35,10 @@
 | :--- | :--- |
 | **极简零门槛部署** | 仅需 **1 个高德 `AMAP_KEY`**；内置全国 3,058 县坐标底表（GCJ-02），地震源、气象源、烈度场与底图全部免费免 Key；支持标准 Linux 服务器与 Docker Compose 一键运行 |
 | **全天候自动响应** | 每 60 秒增量轮询中国地震台网中心官方目录（`If-Modified-Since`），支持 Wolfx / USGS 自动降级；震后 **9~15 分钟**自动触发建网并抢采第 0 轮，随后按北京时间整点持续追踪 |
-| **双 OD 建网方案热切换** | 同时支持 **`legacy`（星形三层）** 与 **`v2_hybrid`（震中 10 乡镇急救圈 + 核心 5 县 + Gabriel 平面无交叉蜂窝网）**，在 8787 看板顶部一键热切换，免重启容器 |
+| **双 OD 建网方案热切换** | 同时支持 **`legacy`（星形三层）** 与 **`v2_hybrid`（震中 10 乡镇急救圈 + 核心 5 县 + Gabriel 平面无交叉蜂窝网）**，在 Web 看板顶部一键热切换，免重启容器 |
 | **零额外配额高精度指标** | 单次高德 v5 请求开启 `alternative_route=3`，兼容原 21 列并扩展至 **34 列 CSV**：涵盖备选路线冗余度、绕行时间比、高速里程占比、未知路况占比、主干道序列指纹与**跨轮自动改道识别（`route_switched`）** |
 | **多源科研协变量同步** | 整点自动同步 **Open-Meteo 16 列小时气象**（`weather.csv`，用于剥离降雪/降雨/大雾干扰）与 **USGS ShakeMap 烈度场**（`cont_mmi.json`、`cont_pga.json`、`intensity.jpg`、`grid.xml`） |
-| **8787 实时可视化看板** | 内置零依赖 Web 控制台：展示系统心跳、高德月/日配额、每事件路况/气象/烈度态势、**纯 SVG 实时趋势折线图**、**真实路网 × 地震烈度叠加地图**、**网页一键暂停/继续/归档/热调全部参数**与数据包 ZIP 下载 |
+| **内置 Web 实时监控看板** | 零依赖 Web 控制台：展示系统心跳、高德月/日配额、每事件路况/气象/烈度态势、**纯 SVG 实时趋势折线图**、**真实路网 × 地震烈度叠加地图**、**网页一键暂停/继续/归档/热调全部参数**与数据包 ZIP 下载 |
 | **长期无人值守护栏** | 启动防历史旧震回溯、100 km 内强余震自动归并顺延、单通道 `0.4s` 防 3 QPS 限流、多事件并发自动降频、日/月免费额度护栏、每周 1 次高德 Key 探活 + 微信/企业微信/飞书/钉钉推送 |
 
 ---
@@ -57,7 +57,7 @@ flowchart LR
         OD["双方案自动建网<br/>legacy 星形 / v2 蜂窝+乡镇"]
         AMAP["高德驾车 v5 采集器<br/>34列 CSV + GeoJSON.gz"]
         AUX["零配额辅助采集<br/>Open-Meteo 气象 + USGS ShakeMap"]
-        UI["8787 实时看板<br/>SVG趋势 / 路网烈度图 / 热调参"]
+        UI["Web 实时监控看板<br/>SVG趋势 / 路网烈度图 / 热调参"]
         PUSH["微信 / 群机器人推送"]
     end
 
@@ -85,7 +85,7 @@ flowchart LR
 </p>
 
 ### 2. 真实采集路网 × USGS ShakeMap 烈度场自动叠加（西藏巴青 M7.0 实测）
-系统内置纯 Python `WGS-84 → GCJ-02` 坐标对齐算法，自动将 USGS ShakeMap 烈度等值线（`cont_mmi.json`）精准叠加到高德真实采集路径与异常拥堵路段上，在 8787 看板一键交互预览：
+系统内置纯 Python `WGS-84 → GCJ-02` 坐标对齐算法，自动将 USGS ShakeMap 烈度等值线（`cont_mmi.json`）精准叠加到高德真实采集路径与异常拥堵路段上，在 Web 看板一键交互预览：
 
 <p align="center">
   <img src="docs/assets/baqing_road_intensity.png" alt="Baqing M7.0 Real Road Network and USGS ShakeMap MMI Overlay" width="100%" />
@@ -110,7 +110,7 @@ cp .env.example .env
 docker compose up -d
 ```
 
-启动后浏览器访问 **`http://<你的IP>:8787`** 即可打开实时监控看板，可直接在页面右上角 **「⚙ 调整参数」** 中热修改震级阈值、建网方案、追踪周期与配额护栏。
+启动后浏览器访问 **`http://<你的IP>:8787`**（默认端口 `8787`，可在 `docker-compose.yml` 或 `.env` 中自由修改）即可打开实时监控看板，可直接在页面右上角 **「⚙ 调整参数」** 中热修改震级阈值、建网方案、追踪周期与配额护栏。
 
 > 详细服务器运维与外网访问指南：[服务器部署指南](docs/server-deploy.md)
 
@@ -127,7 +127,7 @@ python -m app.main list-ceic --min-mag 5.5
 # 使用真实历史震例演练自动建网与地图生成（--collect-limit 3 仅消耗 3 次高德配额）
 python -m app.main simulate --quake-id CC.20261214052716.9 --strategy v2_hybrid --collect-limit 3
 
-# 启动持续监控 + 8787 看板
+# 启动持续监控 + Web 实时看板
 python -u -m app.main daemon
 ```
 

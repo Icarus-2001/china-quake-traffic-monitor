@@ -180,7 +180,7 @@
         <div class="metric"><div class="num">60 s</div><div class="lbl">CEIC 官方增量轮询，震后 ~11 分钟开采</div></div>
         <div class="metric"><div class="num">3,058</div><div class="lbl">内置全国县级底表 + 震中乡镇自动下钻</div></div>
         <div class="metric"><div class="num">34 + 16</div><div class="lbl">34 列高德高精度指标 + 16 列小时气象</div></div>
-        <div class="metric"><div class="num">8787</div><div class="lbl">内置实时看板：趋势图 / 烈度图 / 热调参</div></div>
+        <div class="metric"><div class="num">Web UI</div><div class="lbl">内置实时监控看板：趋势图 / 烈度图 / 热调参</div></div>
       </div>
     </div>
   </header>
@@ -198,7 +198,7 @@
         <div class="card">
           <div class="tag purple">双建网方案热切换</div>
           <h3>星形三层 × Gabriel 蜂窝+乡镇</h3>
-          <p>在 8787 看板顶部一键切换 <code>legacy</code> 与 <code>v2_hybrid</code>：后者自动下钻震中 10 个核心乡镇并构建严格无交叉的 Gabriel 平面路网，显著提升物理公路覆盖率。</p>
+          <p>在 Web 看板顶部一键切换 <code>legacy</code> 与 <code>v2_hybrid</code>：后者自动下钻震中 10 个核心乡镇并构建严格无交叉的 Gabriel 平面路网，显著提升物理公路覆盖率。</p>
         </div>
         <div class="card">
           <div class="tag green">零额外配额扩展</div>
@@ -211,7 +211,7 @@
           <p>整点自动拉取 Open-Meteo 气温/雨雪/风速/能见度（助力剥离降雪干扰），并在震后自动下载 USGS ShakeMap 烈度等值线（MMI/PGA）与官方烈度图。</p>
         </div>
         <div class="card">
-          <div class="tag">8787 实时控制中心</div>
+          <div class="tag">Web 实时控制中心</div>
           <h3>SVG 趋势图 + 路网烈度图 + 热调参</h3>
           <p>零前端构建依赖的内置 Web 面板：浏览器直接看实时耗时/时速趋势、暂停/继续/归档事件、热修改震级阈值与日/月护栏、一键打包下载 ZIP。</p>
         </div>
@@ -271,7 +271,7 @@ cp .env.example .env
 docker compose up -d</pre>
       </div>
       <p style="font-size:13.5px;color:var(--muted);">
-        启动后浏览器打开 <code>http://&lt;你的服务器 IP&gt;:8787</code> 即可进入实时监控看板。本机演练验证：
+        启动后浏览器打开 <code>http://&lt;你的服务器 IP&gt;:8787</code>（默认端口 <code>8787</code>，可在配置中自由修改）即可进入实时监控看板。本机演练验证：
       </p>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode('code-sim', this)">复制</button>
