@@ -19,7 +19,7 @@ events/
 # Local drills, previews & personal device notes
 drill_test_*/
 preview_*/
-绿联NAS部署说明.md
+*NAS*.md
 
 # OS / IDE clutter
 .DS_Store
