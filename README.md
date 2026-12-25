@@ -1,22 +1,26 @@
-<p align="center">
-  <img src="docs/assets/banner.svg" alt="China Quake Traffic Monitor Banner" width="100%" />
+<div align="center">
+
+# China Quake Traffic Monitor
+
+**中国地震道路通行全天候自动追踪系统**
+
+<p>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="MIT License" /></a>
+  <a href="https://github.com/Icarus-2001/china-quake-traffic-monitor/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Icarus-2001/china-quake-traffic-monitor/ci.yml?style=flat-square&label=CI" alt="CI Tests" /></a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776ab.svg?style=flat-square" alt="Python 3.11+" />
+  <img src="https://img.shields.io/badge/Docker-Ready-2496ed.svg?style=flat-square" alt="Docker Ready" />
+  <img src="https://img.shields.io/badge/API-Single%20Amap%20Key-10b981.svg?style=flat-square" alt="Single Amap Key" />
 </p>
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
-  <a href="https://github.com/Icarus-2001/china-quake-traffic-monitor/actions/workflows/ci.yml"><img src="https://github.com/Icarus-2001/china-quake-traffic-monitor/actions/workflows/ci.yml/badge.svg" alt="CI Tests" /></a>
-  <img src="https://img.shields.io/badge/Python-3.11%2B-3776ab.svg" alt="Python 3.11+" />
-  <img src="https://img.shields.io/badge/Docker-Ready-2496ed.svg" alt="Docker Ready" />
-  <img src="https://img.shields.io/badge/API-Only%201%20Amap%20Key-10b981.svg" alt="Single Amap Key" />
-</p>
-
-<p align="center">
+<p>
   <b>简体中文</b> ·
   <a href="README_EN.md">English</a> ·
-  <a href="https://icarus-2001.github.io/china-quake-traffic-monitor/">项目介绍页 (GitHub Pages)</a> ·
-  <a href="绿联NAS部署说明.md">绿联 NAS 部署指南</a> ·
-  <a href="docs/server-deploy.md">云服务器部署指南</a>
+  <a href="https://icarus-2001.github.io/china-quake-traffic-monitor/">项目展示页</a> ·
+  <a href="绿联NAS部署说明.md">绿联 NAS 部署</a> ·
+  <a href="docs/server-deploy.md">云服务器部署</a>
 </p>
+
+</div>
 
 ---
 
