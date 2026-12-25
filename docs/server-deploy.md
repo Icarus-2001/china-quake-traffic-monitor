@@ -42,7 +42,7 @@ docker exec china-quake-traffic-monitor python -m app.main test-notify
 
 ## 二、标准镜像构建方式（可选）
 
-仓库默认 `docker-compose.yml` 采用免 `build:` 挂载运行方式（兼顾绿联 NAS 图形化部署与国内快速启动）。如需在海外或标准服务器使用 `Dockerfile` 预先打包镜像：
+仓库默认 `docker-compose.yml` 采用免 `build:` 挂载运行方式（免本地构建镜像，国内网络一键快速启动）。如需在海外或标准服务器使用 `Dockerfile` 预先打包镜像：
 ```bash
 docker build -t china-quake-traffic-monitor:latest .
 docker run -d --name china-quake-traffic-monitor --restart unless-stopped \

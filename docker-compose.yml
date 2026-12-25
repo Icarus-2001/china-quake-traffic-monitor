@@ -1,6 +1,6 @@
 services:
   quake-monitor:
-    # 绿联 NAS 图形化「项目」管理器不支持 build 指令，直接用国内加速镜像 + 首次启动清华源装依赖
+    # 免 build 直接挂载运行：采用国内加速基础镜像 + 首次启动清华源自动安装依赖
     image: docker.m.daocloud.io/library/python:3.11-slim
     container_name: china-quake-traffic-monitor
     restart: unless-stopped

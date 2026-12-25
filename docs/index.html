@@ -168,7 +168,7 @@
       <div class="pill">MIT Open-Source · 灾后路网韧性自动化采集</div>
       <h1>中国地震道路通行全天候自动追踪系统</h1>
       <p class="lead">
-        只需提供 <b>1 个高德 Web 服务 Key</b>，即可在云服务器或 NAS 上 7×24 无人值守运行：实时监听中国地震台网，新震触发后自动构建县域 / 乡镇 OD 网络，并持续采集 34 列高精度路况、轨迹 GeoJSON、同期小时气象与 USGS ShakeMap 烈度场。
+        只需提供 <b>1 个高德 Web 服务 Key</b>，即可在服务器上 7×24 无人值守运行：实时监听中国地震台网，新震触发后自动构建县域 / 乡镇 OD 网络，并持续采集 34 列高精度路况、轨迹 GeoJSON、同期小时气象与 USGS ShakeMap 烈度场。
       </p>
       <div class="hero-actions">
         <a class="btn primary" href="https://github.com/Icarus-2001/china-quake-traffic-monitor" target="_blank">查看 GitHub 源码</a>
@@ -260,7 +260,7 @@
 
   <section id="quickstart">
     <div class="container">
-      <h2>3 步极速部署（Docker / 阿里云 / 绿联 NAS）</h2>
+      <h2>3 步极速部署（Linux 服务器 / Docker）</h2>
       <p class="sec-sub">仅需填写 1 个高德 Web 服务 <code>AMAP_KEY</code>，国内网络自带镜像加速与清华 PyPI 源，无需配置代理。</p>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode('code-docker', this)">复制</button>
@@ -271,7 +271,7 @@ cp .env.example .env
 docker compose up -d</pre>
       </div>
       <p style="font-size:13.5px;color:var(--muted);">
-        启动后浏览器打开 <code>http://&lt;你的服务器或NAS IP&gt;:8787</code> 即可进入实时监控看板。本机演练验证：
+        启动后浏览器打开 <code>http://&lt;你的服务器 IP&gt;:8787</code> 即可进入实时监控看板。本机演练验证：
       </p>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode('code-sim', this)">复制</button>

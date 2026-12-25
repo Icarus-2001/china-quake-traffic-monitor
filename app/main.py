@@ -333,7 +333,7 @@ def cmd_collect_now(args: argparse.Namespace) -> int:
 
 
 def cmd_import_event(args: argparse.Namespace) -> int:
-    """将已有独立事件目录（如旧版会宁 nas_docker）无损导入统一监控托管。"""
+    """将已有独立事件目录（如单事件采集脚本产出）无损导入统一监控托管。"""
     settings = load_settings(env_file=args.env_file)
     event_dir = settings.events_dir / args.folder_name
     ev_json_path = event_dir / "event.json"

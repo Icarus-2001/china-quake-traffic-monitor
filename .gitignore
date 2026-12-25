@@ -16,9 +16,10 @@ events/
 *.db-shm
 *.db-wal
 
-# Local drills & previews
+# Local drills, previews & personal device notes
 drill_test_*/
 preview_*/
+绿联NAS部署说明.md
 
 # OS / IDE clutter
 .DS_Store

@@ -1481,7 +1481,7 @@ def make_handler(settings: Settings, store: StateStore) -> type[BaseHTTPRequestH
                 if include_geo and _dir_size_mb(ev_dir) > 600.0:
                     msg = (
                         "该事件含 GeoJSON 体积超过 600 MB，请下载轻量包（CSV+气象+烈度），"
-                        "或直接在 NAS 文件管理中复制 events/<事件目录>/data/amap_geojson/。"
+                        "或直接在服务器文件系统复制 events/<事件目录>/data/amap_geojson/。"
                     ).encode("utf-8")
                     self.send_response(HTTPStatus.REQUEST_ENTITY_TOO_LARGE)
                     self.send_header("Content-Type", "text/plain; charset=utf-8")
